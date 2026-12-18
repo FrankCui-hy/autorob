@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Huayang Cui’s AutoRob portfolio at the University of Michigan. MBot Omni navigation, pendulum control, and forward and inverse kinematics.">
+<title>Huayang Cui — AutoRob Portfolio</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.3Q6 2.3 7.8 3.4L21 11q1.6 1 0 2L7.8 20.6Q6 21.7 6 19.7Z" fill="currentColor"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+<header><div class="wrap bar">
+ <a class="brand" href="#overview"><img src="mark.svg" alt="" width="42" height="36">Huayang Cui</a>
+ <nav aria-label="Primary"><a href="#overview" aria-current="location">Overview</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
+ <button data-video="pitch" class="button pitch-btn"><svg><use href="#play"/></svg>Watch pitch</button>
+</div></header>
+<main>
+<section class="hero" id="overview">
+ <div class="wrap scene">
+  <div class="intro">
+   <div class="eyebrow"><i></i>AutoRob <span>/</span> Fall 2026</div>
+   <h1>Robotics<br>in Motion<span>.</span></h1>
+   <p>I’m Huayang Cui, a University of Michigan student exploring how robots navigate spaces, control motion, and reach targets.</p>
+   <div class="actions">
+    <button class="button primary" data-video="mbot" data-start="20"><svg><use href="#play"/></svg>Watch demos</button>
+    <a class="button" href="#projects"><svg><use href="#grid"/></svg>Explore projects</a>
+   </div>
+  </div>
+  <div class="machine" aria-hidden="true">
+   <div class="grid"></div>
+   <img src="media/arm.png" alt="" fetchpriority="high">
+   <svg class="path" viewBox="0 0 1400 1122" fill="none">
+    <defs>
+     <linearGradient id="fade"><stop stop-color="#ff7731"/><stop offset=".62" stop-color="#ff722b"/><stop offset="1" stop-color="#ff722b" stop-opacity="0"/></linearGradient>
+     <path id="route" d="M106 704 C-31 857 180 1038 389 899 S675 664 880 793"/>
+    </defs>
+    <g stroke="#ff762e" stroke-width="2"><path stroke-dasharray="8 10" d="M106 704v281M-9 900H685" opacity=".47"/>
+     <use href="#route" stroke="url(#fade)" stroke-width="5" class="glow"/>
+     <use href="#route" stroke="url(#fade)" stroke-width="3.3"/>
+     <g fill="#111317" stroke-width="4"><circle cx="106" cy="704" r="10"/><circle cx="117" cy="896" r="8"/><circle cx="389" cy="899" r="10"/><circle cx="635" cy="752" r="8"/></g>
+     <circle cx="106" cy="704" r="25" opacity=".65"/><circle cx="389" cy="899" r="22" opacity=".6"/>
+    </g>
+    <g stroke="#989a9f" stroke-width="2"><path d="M33 216h28m-14-14v28m1281 101h28m-14-14v28M18 998h28m-14-14v28m616-39h28m-14-14v28M514 504h28m-14-14v28"/></g>
+   </svg>
+  </div>
+ </div>
+</section>
+<section id="projects" class="wrap section">
+ <div class="title-row"><h2>Course projects<span>.</span></h2>
+ <div class="filters" role="group" aria-label="Filter by demonstration type">
+  <button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="hardware">Hardware</button><button aria-pressed="false" data-filter="simulation">Simulation</button>
+ </div></div>
+ <div class="cards">
+  <article data-type="hardware">
+   <button class="poster" data-video="mbot" aria-label="Play the full MBot Omni navigation video"><img src="media/mbot.jpg" alt="MBot Omni approaching an opening in the yellow and white maze"><span class="type">Project 01</span><span class="start"><svg><use href="#play"/></svg></span><time>0:32</time></button>
+   <div class="copy">
+    <div class="label">MBot Omni &nbsp; / &nbsp; Hardware</div>
+    <h3>A* navigation</h3>
+    <p>A route can clear a wall on a map and still clip it with a wheel. I used a clearance margin around obstacles before planning a path through the maze.</p>
+    <button class="jump" data-video="mbot" data-start="20"><svg><use href="#play"/></svg>Jump to motion at 0:20</button>
+    <details><summary>Engineering notes</summary>
+     <h4>From a map to a drive command</h4>
+     <p>The interface reads the robot’s SLAM map and pose. It expands blocked and unknown regions by the specified clearance, then sends a grid to the Python planner. A* considers four directions, charges one per step and estimates remaining distance in cells using the Euclidean norm. The interface checks the route against the latest map before sending waypoints to the controller.</p>
+     <h4>Why the queue mattered</h4>
+     <p>Switching to Euclidean distance exposed a timeout on a 180 × 180 grid. Grouping priorities into heaps let the planner sort just the minimum from each heap. Exact costs stay intact, so a score of 4.1 still beats 4.9.</p>
+     <p>The local tests matched breadth-first search for all 11,520 free start–goal pairs across 512 layouts of a 3 × 3 grid. That checks route length on the grid. The video shows the physical turn around the divider.</p>
+    </details>
+   </div>
+  </article>
+  <article data-type="simulation">
+   <button class="poster" data-video="pendularm" aria-label="Play Pendularm control comparison"><img src="media/pendularm.jpg" alt="Simulated two-link arm and graph comparing PD and PID tip error"><span class="type">Project 02</span><span class="start"><svg><use href="#play"/></svg></span><time>0:13</time></button>
+   <div class="copy">
+    <div class="label">Pendularm &nbsp; / &nbsp; Simulation</div>
+    <h3>Feedback control</h3>
+    <p>Gravity pulled the arm below its target. Adding integral feedback reduced the tip error after 12 seconds from 254.7 mm to 1.54 mm in this two-link simulation.</p>
+    <div class="links"><a href="media/pd.csv" download>PD data (CSV)</a><a href="media/pid.csv" download>PID data (CSV)</a></div>
+    <details><summary>Engineering notes</summary>
+     <h4>Why a steady error remains</h4>
+     <p>At rest, the derivative term contributes no torque. A proportional controller needs a persistent angle error to counter gravity. Integrating the error supplies holding torque even as the angle error approaches zero.</p>
+     <h4>A controlled comparison</h4>
+     <p>Two 1 m, 1 kg links start horizontal at rest. Both runs target (1.25, 1.10) m under 9.81 m/s² gravity, with the same proportional gains (120, 80) and derivative gains (30, 20). Only the integral gains change, from (0, 0) to (40, 25).</p>
+     <p>The simulator supports two or three links and four integration methods. This run uses fourth-order Runge–Kutta with a 2 ms step. The CSV files sample joint angles and tip coordinates every 20 ms.</p>
+    </details>
+   </div>
+  </article>
+  <article data-type="hardware simulation">
+   <button class="poster portrait" data-video="rx200" aria-label="Play the Trossen ReactorX 200 arm video"><img src="media/rx200.jpg" alt="The physical RX200 arm and its open gripper on the bench"><span class="type">Project 03</span><span class="start"><svg><use href="#play"/></svg></span><time>0:29</time></button>
+   <div class="copy">
+    <div class="label">Trossen ReactorX 200 &nbsp; / &nbsp; Hardware</div>
+    <h3>Forward kinematics</h3>
+    <p>Where is the gripper when the joints move? The RX200 video shows the joint controls and the physical arm. The model computes each link’s pose from its parent frame.</p>
+    <button class="jump" data-video="choreography"><svg><use href="#play"/></svg>Watch the three-joint simulation</button>
+    <details><summary>Engineering notes</summary>
+     <h4>Order changes the answer</h4>
+     <p>Each joint has a fixed mounting transform from the URDF robot description and a variable motion. Applying the mounting transform first makes a revolute joint turn about its own pivot. Reversing the order can swing the entire mount around its parent.</p>
+     <p>The runtime composes rotations with unit quaternions and publishes world transforms at about 10 Hz. Separate rotation-matrix calculations checked three randomly generated 35-link trees at four configurations each.</p>
+     <h4>A second way to check the motion</h4>
+     <p>The separate three-joint simulation cycles through five poses. Its viewer uses recorded world matrices from the forward kinematics runtime. The recording contains 294 samples from the generic arm.</p>
+     <div class="links"><a href="media/generic_arm.urdf" download>Robot model</a><a href="media/recording.json" download>Recorded transforms</a></div>
+    </details>
+   </div>
+  </article>
+  <article data-type="simulation">
+   <button class="poster" data-video="inverse" aria-label="Play inverse kinematics solver trace"><img src="media/inverse.jpg" alt="Simulated arm moving toward a target with a plot of position error"><span class="type">Project 04</span><span class="start"><svg><use href="#play"/></svg></span><time>0:10</time></button>
+   <div class="copy">
+    <div class="label">Jacobian solver &nbsp; / &nbsp; Simulation</div>
+    <h3>Inverse kinematics</h3>
+    <p>Starting with a desired tool position, the solver works backward to find joint angles. It reduced a 484 mm miss to 0.90 mm in 16 iterations on the simulated arm.</p>
+    <div class="links"><a href="media/ik.csv" download>Solver trace (CSV)</a><a href="media/outside.csv" download>Out-of-reach test (CSV)</a></div>
+    <details><summary>Engineering notes</summary>
+     <h4>When a solution exists</h4>
+     <p>The Jacobian relates a small joint change to tool motion. This run used a damped pseudoinverse with damping 0.05 and step scale 0.33 to reach (0.30, 0, 0.60) m. Damping limits large corrections near configurations where motion in one direction is difficult.</p>
+     <h4>When the robot runs out of reach</h4>
+     <p>The same arm has 0.36 m and 0.28 m links. A second target 0.80 m from the shoulder lies beyond their combined length. After 60 iterations the solver reported failure with 164 mm remaining. It evaluates the final pose after enforcing joint limits, so the caller can decide when to reposition the base.</p>
+    </details>
+   </div>
+  </article>
+ </div>
+</section>
+<section class="proposal"><div class="wrap section split">
+ <div><div class="eyebrow"><i></i>Proposed pilot</div><h2>BenchRun<span>.</span></h2>
+ <p>A missing part can interrupt an entire bench test. I’d start with one repeatable delivery route between a stockroom and a lab bench, then add a docking fixture and a sensor to verify the handoff.</p>
+ <p>Across 100 deliveries, I’d aim for at least 95 correct transfers without help and 30% less staff time per bin than manual delivery, including recovery time.</p>
+ <button data-video="pitch" class="button primary"><svg><use href="#play"/></svg>Watch pitch &nbsp; 0:36</button></div>
+ <button data-video="pitch" class="poster" aria-label="Watch the BenchRun pitch"><img src="media/pitch.jpg" loading="lazy" alt="BenchRun proposal for lab parts delivery"></button>
+</div></section>
+<section id="about" class="wrap section split about">
+ <div><div class="eyebrow"><i></i>About me</div><h2>Huayang Cui<span>.</span></h2><p>University of Michigan &nbsp; / &nbsp; AutoRob, Fall 2026</p></div>
+ <div><p>I’m interested in what happens between a correct calculation and a robot doing useful work. A shortest path still needs clearance. A reachable pose still needs a controller that can hold it.</p>
+ <p>I used Codex for substantial parts of the implementation, testing, and this portfolio. To practice debugging, I repaired 20 deliberately introduced faults in a navigation exercise with guidance. All 25 checks passed after the repairs.</p>
+ <p class="note">The cover is an AI-generated concept illustration. The MBot Omni and RX200 videos are lab recordings. The simulation videos use output from the course programs.</p></div>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Huayang Cui</span><a href="#overview">Back to top</a></footer>
+<dialog aria-labelledby="cliptitle">
+ <div class="dialog-head"><h3 id="cliptitle"></h3><button id="close" aria-label="Close video">×</button></div>
+ <video controls playsinline preload="metadata"></video>
+ <p class="caption"></p>
+ <div class="clip-nav" aria-label="Video selection"></div>
+</dialog>
+</body>
+</html>
